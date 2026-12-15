@@ -88,7 +88,7 @@ public:
     {
       m_callback_group = m_node->get_node_base_interface()->get_default_callback_group();
     }
-    m_client = m_node.get()->create_client<T>(client_name, qos);
+    m_client = m_node.get()->template create_client<T>(client_name, qos);
     m_send_client_requests = std::thread(&Client::run, this);
   }
 

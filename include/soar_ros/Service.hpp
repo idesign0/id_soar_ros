@@ -59,7 +59,7 @@ public:
       m_callback_group = m_node->get_node_base_interface()->get_default_callback_group();
     }
 
-    m_service = m_node.get()->create_service<T>(
+    m_service = m_node.get()->template create_service<T>(
         m_topic,
         std::bind(&Service::callback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3), qos);
   }
